@@ -8,7 +8,7 @@ const staff=new Set(['discount','revoke','discounts','announce'])
 // Keep account, ticket and credential information visible only to the caller.
 const privateCommands=new Set(['profile','orders','balance','license','ticket','tickets','ticket-read','ticket-reply','redeem','discount','revoke','discounts'])
 const publicReply=embed=>({embeds:[embed],allowedMentions:{parse:[]}})
-client.once('ready',async()=>{
+client.once('clientReady',async()=>{
  try {
   const guild=await client.guilds.fetch(config.guildId)
   const existing=await guild.commands.fetch()
@@ -50,8 +50,11 @@ client.on('interactionCreate',async i=>{
  }catch(error){
   console.error('Command failed:',name,error.message)
   const reply=publicReply(commandEmbed(name,'Command unavailable. Check the bot configuration and database.',{error:true}))
-  if(i.deferred||i.replied)await i.editReply(reply).catch(()=>{})
-  else await i.reply(reply).catch(()=>{})
+  if(i.deferred||i.replied){
+   try{await i.editReply(reply)}catch{
+    await i.editReply({content:'This command could not be completed.',embeds:[],allowedMentions:{parse:[]}}).catch(()=>{})
+   }
+  }else await i.reply(reply).catch(()=>{})
  }
 })
 client.on('error',error=>console.error('Discord connection error:',error.message))

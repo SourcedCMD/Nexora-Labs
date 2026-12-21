@@ -10,7 +10,8 @@ export const publishableKey = () => defaultKey('SUPABASE_PUBLISHABLE_KEYS','SUPA
 export const admin = () => createClient(Deno.env.get('SUPABASE_URL')!, defaultKey('SUPABASE_SECRET_KEYS','SUPABASE_SERVICE_ROLE_KEY'), {auth:{persistSession:false,autoRefreshToken:false}})
 export function cors(req: Request) {
  const origin = req.headers.get('origin') || ''
- const allowed = Deno.env.get('SITE_URL') || ''
+ let allowed = ''
+ try { allowed = new URL(Deno.env.get('SITE_URL') || '').origin } catch { /* No configured origin */ }
  return {'Access-Control-Allow-Origin':origin===allowed?origin:'null','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'}
 }
 export const json = (body:unknown,status=200,headers:Record<string,string>={}) => new Response(JSON.stringify(body),{status,headers:{...headers,'Content-Type':'application/json'}})
