@@ -1,0 +1,12 @@
+import React from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import App from './App'
+import { FeatureProvider } from './StoreFeatures'
+import './style.css'
+import './enhancements.css'
+import './dashboard.css'
+import './operations.css'
+import './admin.css'
+import './support.css'
+createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><FeatureProvider><App /></FeatureProvider></BrowserRouter></React.StrictMode>)

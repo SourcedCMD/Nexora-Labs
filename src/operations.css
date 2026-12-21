@@ -1,0 +1,16 @@
+.ops-stack { display:grid; gap:18px; margin-top:22px }
+.ops-panel { padding:24px }
+.ops-form { display:grid; gap:12px; align-content:start }
+.ops-form label { display:grid; gap:6px; color:var(--muted, #a9bdd5); font-size:.9rem }
+.ops-form input:not([type=checkbox]),.ops-form textarea,.ops-form select {
+ width:100%; min-width:0; padding:11px 13px; border:1px solid #344c67; border-radius:9px;
+ background:#0c1726; color:#e6f1ff; font:inherit
+}
+.ops-form textarea { min-height:90px; resize:vertical }
+.ops-split { display:grid; grid-template-columns:minmax(150px, .7fr) minmax(0, 1.5fr); gap:18px; margin-top:20px; align-items:start }
+.ops-list { display:block; width:100%; text-align:left; padding:12px; margin-bottom:6px; border:1px solid #344c67; border-radius:10px; background:#142336; color:#e6f1ff; cursor:pointer }
+.ops-list small { display:block; color:#a6bdd8; margin-top:3px }
+.ops-list.selected { border-color:#6abaff; background:#1b3451 }
+.license-key { overflow-wrap:anywhere; padding:12px; background:#0c1726; border-radius:8px; user-select:all }
+.admin-page { max-width:1100px; margin-inline:auto }
+@media(max-width:700px) { .ops-split { grid-template-columns:1fr } .ops-panel { padding:16px } }

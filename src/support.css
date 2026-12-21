@@ -1,0 +1,61 @@
+.support-page { width:min(1100px,100%); margin-inline:auto }
+.support-workspace { min-width:0 }
+.support-heading { display:flex; align-items:center; gap:16px; margin:0 0 24px }
+.support-heading>div:nth-child(2) { flex:1 }
+.support-heading h1 { font-size:clamp(30px,4vw,48px); line-height:1.15; margin:4px 0 }
+.support-title-icon,.conversation-empty>span { display:grid; place-items:center; color:#91d0ff; background:linear-gradient(145deg,#285682,#182e4b); border:1px solid #3b6792; border-radius:16px }
+.support-title-icon { width:55px; height:55px; flex:none }
+.support-layout { display:grid; grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr); border:1px solid #304963; border-radius:20px; overflow:hidden; background:#111e2e; min-height:480px }
+.ticket-inbox { background:#152437; border-right:1px solid #304963; padding:18px; min-width:0 }
+.inbox-head,.ticket-item-top,.conversation-head,.ticket-dialog-head { display:flex; align-items:center; gap:10px }
+.inbox-head,.ticket-dialog-head { justify-content:space-between }
+.inbox-head h2 { font-size:20px }
+.inbox-head>span { color:#9db6d2; font-size:12px; background:#21364e; padding:4px 9px; border-radius:20px }
+.ticket-search { display:flex; align-items:center; gap:8px; margin:16px 0 10px; padding:9px 11px; border:1px solid #334d69; background:#0d1929; border-radius:10px; color:#9ab6d5 }
+.ticket-search input { width:100%; min-width:0; background:none; color:#e6f1ff; border:0; outline:0 }
+.ticket-search:focus-within { outline:2px solid #76ceff }
+.ticket-filters { display:flex; gap:5px; margin-bottom:16px }
+.ticket-filters button { padding:6px 11px; border:1px solid transparent; background:transparent; color:#a4bad4; border-radius:20px; font-size:12px }
+.ticket-filters button.active { color:#c5e6ff; background:#23466b; border-color:#39658e }
+.ticket-list { display:grid; gap:8px; max-height:600px; overflow:auto }
+.ticket-item { display:grid; gap:5px; text-align:left; width:100%; padding:12px; border:1px solid #2c435d; border-radius:12px; background:#18293c; color:#e8f2ff }
+.ticket-item:hover,.ticket-item.selected { background:#203c59; border-color:#487eae }
+.ticket-item strong { overflow-wrap:anywhere; font-size:15px }
+.ticket-item small,.conversation-head small,.ticket-message small { color:#9db4ce; font-size:12px }
+.ticket-item-top { justify-content:space-between }
+.ticket-status { display:inline-block; text-transform:capitalize; font-size:11px; font-weight:650; border-radius:20px; padding:4px 9px; background:#244259; color:#b5dfff }
+.ticket-status.open { background:#173f38; color:#84e5b6 }
+.ticket-status.closed { background:#28384b; color:#b0c3d9 }
+.ticket-unread { height:8px; width:8px; border-radius:50%; background:#68baff }
+.inbox-empty,.conversation-empty { text-align:center; display:grid; justify-items:center; gap:10px; padding:20px 8px }
+.inbox-empty { color:#88a8ca }
+.conversation-empty { align-content:center; min-height:100%; padding:32px }
+.conversation-empty>span { width:60px; height:60px; margin-bottom:4px }
+.conversation-empty h2 { font-size:24px }
+.conversation-empty p { max-width:350px }
+.ticket-conversation { display:flex; flex-direction:column; min-width:0; background:linear-gradient(155deg,#132338,#101c2b) }
+.conversation-head { padding:18px 20px; border-bottom:1px solid #304963 }
+.conversation-head>div { flex:1; min-width:0 }
+.conversation-head h2 { font-size:21px; overflow-wrap:anywhere }
+.conversation-messages { display:flex; flex-direction:column; gap:14px; flex:1; padding:20px; max-height:500px; overflow:auto }
+.ticket-message { max-width:88%; align-self:flex-start; padding:11px 14px; background:#1b3047; border:1px solid #2e4863; border-radius:14px 14px 14px 3px }
+.ticket-message.own { align-self:flex-end; background:#21446a; border-color:#356592; border-radius:14px 14px 3px 14px }
+.ticket-message p { color:#e1ecfa; white-space:pre-wrap; overflow-wrap:anywhere }
+.conversation-compose { padding:16px 20px; border-top:1px solid #304963 }
+.conversation-compose .icon-button { width:auto; height:auto; padding:9px 12px; display:inline-flex; gap:7px }
+.ticket-back { display:none }
+.ticket-dialog { position:fixed; width:min(480px,calc(100% - 32px)); max-height:calc(100% - 32px); padding:24px; color:#e7f1ff; background:#15263b; border:1px solid #3c5d7d; border-radius:20px; box-shadow:0 24px 80px #0008 }
+.ticket-dialog::backdrop { background:#040b17b8; backdrop-filter:blur(4px) }
+.ticket-dialog-head { margin-bottom:18px }
+.ticket-dialog h2 { font-size:26px }
+.support-workspace>.error-box { margin-bottom:12px }
+@media(max-width:700px) {
+ .support-heading { flex-wrap:wrap }
+ .support-heading>.primary-link { width:100%; justify-content:center }
+ .support-layout { grid-template-columns:1fr }
+ .ticket-inbox { border-right:0 }
+ .ticket-conversation { min-height:300px }
+ .support-workspace.has-selection .ticket-inbox,.support-workspace:not(.has-selection) .ticket-conversation { display:none }
+ .ticket-back { display:grid }
+ .conversation-messages { max-height:55vh }
+}

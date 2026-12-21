@@ -1,0 +1,17 @@
+{
+  "name": "nexora-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs",
+    "delivery": "node src/workers/delivery.mjs",
+    "check": "node --check src/index.mjs && node --check src/commands/index.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "discord.js": "^14.28.1"
+  }
+}
