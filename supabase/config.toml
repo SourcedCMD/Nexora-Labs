@@ -1,7 +1,7 @@
 project_id = "nexora-labs"
 [auth]
-site_url = "https://nexoralabs.dev"
-additional_redirect_urls = ["https://nexoralabs.dev/**", "http://localhost:5173/**", "http://127.0.0.1:5173/**"]
+site_url = "https://nexoralabs-store.pages.dev"
+additional_redirect_urls = ["https://nexoralabs-store.pages.dev/**", "http://localhost:5173/**", "http://127.0.0.1:5173/**"]
 [functions.create-checkout]
 verify_jwt = true
 [functions.stripe-webhook]
@@ -10,6 +10,8 @@ verify_jwt = false
 verify_jwt = true
 [functions.system-status]
 verify_jwt = true
+[functions.public-status]
+verify_jwt = false
 [functions.monitor-services]
 verify_jwt = false
 [functions.store-admin]

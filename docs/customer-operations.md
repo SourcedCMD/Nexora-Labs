@@ -45,7 +45,7 @@ If a checkout request fails after the order is created or a webhook is missed, a
 ## GitHub and free hosting
 
 1. Create a private GitHub repository and commit the source after checking `.gitignore`. Do not commit `.env.local`, `.env.stripe.local`, bot environment files, tokens or service keys. The example files contain placeholders.
-2. In Cloudflare Workers & Pages, create a Worker connected to the repository. The included `wrangler.jsonc` serves the Vite build with SPA fallback. Set build command `npm run build` and deploy command `npx wrangler deploy`. Match the Worker name to `nexora-labs` or update the configuration.
+2. In Cloudflare Workers & Pages, connect the `nexoralabs` Worker to the repository. The included `wrangler.jsonc` serves the Vite build with SPA fallback. Set build command `npm run build` and deploy command `npx wrangler deploy`. Do not add a catch-all `_redirects` file. Cloudflare handles SPA fallback through the Wrangler configuration.
 3. Set build variables `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to the project's public URL and publishable/anon key. Never add server secrets to Vite variables.
 4. Start with the free `workers.dev` address. To use `nexoralabs.dev`, register the domain if available, add it to Cloudflare DNS and attach it as a Worker custom domain. Registration and renewals cost money. The .dev extension requires HTTPS.
 5. Set Supabase `SITE_URL` to the exact deployed HTTPS origin, add the site URL and redirect URL to Supabase Auth URL configuration, and configure Discord OAuth's callback in the Discord developer portal. Update the bot's `WEBSITE_URL` too.

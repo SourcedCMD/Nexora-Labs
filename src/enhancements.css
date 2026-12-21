@@ -118,8 +118,8 @@
 .state-pill.operational { color: #67e8b1; background: #123c33; }
 .state-pill.degraded { color: #ffd08a; background: #49301c; }
 .state-pill.unknown { color: #a9b6c8; background: #273346; }
-.status-display { background: linear-gradient(120deg,#12382f,#101f2a); border-color: #285847; }
-.status-display > svg { color: #67e8b1; }
+.status-healthy { background: linear-gradient(120deg,#12382f,#101f2a); border-color: #285847; }
+.status-healthy > svg { color: #67e8b1; }
 .live-diagnostics { margin-top: 16px; }
 .live-diagnostics > p { margin: 12px 0; }
 .history-bars { display: flex; gap: 2px; margin: 14px 0 6px; height: 22px; }
@@ -134,3 +134,4 @@
   .history-label { font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .tip-dialog { animation: none; } }
+

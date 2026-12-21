@@ -16,6 +16,6 @@ export const config={
   token:process.env.DISCORD_BOT_TOKEN, guildId:process.env.DISCORD_GUILD_ID,
   supabaseUrl:process.env.SUPABASE_URL, serviceKey:process.env.SUPABASE_SERVICE_ROLE_KEY,
   website:webUrl(process.env.WEBSITE_URL),
-  support:webUrl(process.env.SUPPORT_URL || 'https://discord.gg/GAWF2JyM5z'),
+  support:webUrl(process.env.SUPPORT_URL || 'https://nexoralabs-store.pages.dev/customer-tools'),
   delivery:process.env.ENABLE_DELIVERY_WORKER==='true'
 }

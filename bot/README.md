@@ -22,7 +22,7 @@ The bot registers commands in the configured server when it starts. It needs acc
 
 ## Commands
 
-Public commands include `/website`, `/profile`, `/orders`, `/balance`, `/products`, `/status`, `/license`, `/support` and `/redeem`. Account responses are private to the caller.
+All commands return a public embed. `/website`, `/products`, `/status` and `/support` show their results in the channel. Account, ticket, license and discount details are sent in an additional private embed to the caller. Avoid entering secrets in shared channels. Staff announcement posts are public.
 
 Staff commands require Manage Server permission. `/discount` issues a personal 5%, 10% or 15% code and attempts a DM. `/revoke` disables a code. `/discounts` lists recent codes. `/announce` posts an embed to the channel where it is invoked.
 
@@ -32,4 +32,4 @@ Staff commands require Manage Server permission. `/discount` issues a personal 5
 
 Provision licenses in the `licenses` table with a SHA-256 hex hash of the exact key, the owner's Discord ID, a product UUID and an optional expiration. The bot checks ownership and expiration. Keep raw keys private.
 
-`/status` reads the latest recorded website health checks and marks old results stale. The website status page must be active or a separate monitor must record checks for fresh results.
+`/status` uses the same public health snapshot as the website. Its message refreshes every 30 seconds for 10 minutes while the bot is running. Results older than 90 seconds appear as unknown. Configure the scheduled monitor described in `supabase/operations/README.md` for continuous checks. The message stops updating when the bot restarts or the refresh window ends. Run `/status` again to start a new window.

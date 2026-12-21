@@ -3,13 +3,14 @@ import { config } from '../config.mjs'
 import { db, checked } from '../services/database.mjs'
 import { issueDiscount, normalizeCode } from '../services/discounts.mjs'
 import { date, safe } from '../services/format.mjs'
+import { commandEmbed } from '../services/embeds.mjs'
 export const staffCommands={
   async discount(i) {
     const user=i.options.getUser('user',true), percent=i.options.getInteger('percent',true)
     if(user.bot||![5,10,15].includes(percent))return 'Choose a human user and a supported percentage.'
     const code=await issueDiscount(user.id,percent,i.user.id)
     let sent=false
-    try{await user.send('Your Nexora Labs discount is '+percent+'% off. Code: `'+code+'`\n'+config.website);sent=true}catch{}
+    try{await user.send({embeds:[commandEmbed('discount','Your discount is '+percent+'% off. Code: `'+code+'`\n'+config.website)],allowedMentions:{parse:[]}});sent=true}catch{}
     return 'Created `'+code+'` for '+safe(user.username)+' · '+percent+'% off. '+(sent?'Sent by DM.':'DM unavailable. Share privately.')
   },
   async revoke(i) {

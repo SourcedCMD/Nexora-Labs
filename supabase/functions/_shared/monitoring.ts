@@ -5,7 +5,7 @@ export async function collectStatus() {
  const db=admin(), results:Record<string,State>={}
  const bucket=new Date(Math.floor(Date.now()/30000)*30000).toISOString()
  const {data:cached}=await db.from('service_checks').select('service,state,checked_at').eq('bucket',bucket)
- if(cached?.length===6) {
+ if(cached?.length===7) {
   for(const row of cached)results[row.service]=row.state as State
   return {checked_at:cached[0].checked_at,results}
  }
@@ -13,6 +13,9 @@ export async function collectStatus() {
   try{results[name]=await fn()?'operational':'degraded'}catch{results[name]='degraded'}
  }
  await Promise.all([
+  (async()=>{const url=Deno.env.get('SITE_URL');if(!url){results.storefront='unknown';return}
+   await probe('storefront',async()=>(await fetch(url,{method:'HEAD',signal:AbortSignal.timeout(5000)})).ok)
+  })(),
   probe('database',async()=>{const {error}=await db.from('products').select('id').limit(1);return !error}),
   probe('authentication',async()=>{
    const r=await fetch(Deno.env.get('SUPABASE_URL')!+'/auth/v1/health',{

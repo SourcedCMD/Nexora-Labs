@@ -13,12 +13,14 @@ The generated local `.env.monitor.local` contains the monitor token when provisi
 The status page refreshes every 30 seconds. For history when nobody is viewing the page, schedule the monitor.
 
 1. Apply `supabase/sql-editor.sql` or migration 006 after migrations 001–005.
-2. Deploy `system-status`, `monitor-services` and the updated `create-tip` Edge Functions. The repository's `supabase/config.toml` disables JWT verification for `monitor-services` only. That function requires its own secret header.
+2. Deploy `public-status`, `system-status`, `monitor-services` and the updated `create-tip` Edge Functions. The public status function returns service states and timestamps only. The monitor requires its own secret header.
 3. Generate a long random token and set it as the Edge Function secret `MONITOR_TOKEN`. Set `SITE_URL` to the exact storefront origin and `STRIPE_SECRET_KEY` to a Stripe key with balance-read permission.
 4. In Supabase Vault, create `nexora_project_url` (the project URL without a trailing slash), `nexora_publishable_key` (the project publishable key), and `nexora_monitor_token` (the same value as `MONITOR_TOKEN`).
 5. Run `schedule-monitor.sql` in the SQL Editor. Check the Cron job runs and the `service_checks` table for new rows.
 6. Run the Discord bot with `ENABLE_DELIVERY_WORKER=true` to populate the delivery heartbeat. Set `LICENSE_HEALTH_URL` to your licence service's HTTPS health endpoint if one exists.
 
 The monitor checks Supabase storage and Auth, Stripe API connectivity, the Discord bot heartbeat, support invite availability, and the optional licence endpoint. Stripe API connectivity does not prove a checkout will succeed. Missing licence or bot configuration can produce Unknown.
+
+The website and Discord bot read the same `public-status` snapshot. Both mark checks older than 90 seconds unknown. The monitor also checks the storefront using `SITE_URL`. Deploy the updated `monitor-services` function after changing its shared monitoring module.
 
 For independent outage alerts, configure an external HTTP monitor for your public storefront and any public health endpoints. A scheduler inside Supabase cannot report an outage when Supabase itself is unavailable. Keep monitor tokens in Vault and never place them in Vite variables.
